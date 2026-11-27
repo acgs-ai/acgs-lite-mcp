@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "acgs-lite-mcp"
+version = "0.1.0"
+description = "Launcher for the acgs-lite governance MCP server over stdio (uvx acgs-lite-mcp)."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    {name = "ACGS Team", email = "hello@acgs.ai"},
+]
+keywords = ["mcp", "model-context-protocol", "ai-governance", "acgs", "agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "acgs-lite[mcp]>=4.0.0,<5",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+acgs-lite-mcp = "acgs_lite_mcp.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/acgs-ai/acgs-lite"
+Repository = "https://github.com/acgs-ai/acgs-lite"
+Issues = "https://github.com/acgs-ai/acgs-lite/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/acgs_lite_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/acgs_lite_mcp", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
